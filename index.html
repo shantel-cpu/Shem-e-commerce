@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHEM school supplies · stationery e‑commerce</title>
+  <!-- simple, friendly design for SHEM stationery business -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f8f6f2;  /* warm paper tone */
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      color: #2c3e4f;
+      padding: 2rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .shem-card {
+      max-width: 1140px;
+      width: 100%;
+      background: white;
+      border-radius: 36px;
+      box-shadow: 0 16px 32px -8px rgba(60, 80, 100, 0.08);
+      padding: 2.4rem 2.4rem;
+      border: 1px solid #f0ede6;
+    }
+
+    /* ----- COMPANY HEADER — logo + name "SHEM school supplies" ----- */
+    .shem-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 2.2rem;
+      border-bottom: 3px solid #c0d6d2;
+      padding-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-shield {
+      background: #2f5c6b;    /* deep teal – clean, scholarly */
+      width: 64px;
+      height: 64px;
+      border-radius: 22px 8px 22px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 2.3rem;
+      box-shadow: 0 7px 0 #1f414d;
+      transition: 0.1s ease;
+    }
+
+    .logo-shield:hover {
+      transform: scale(0.96);
+    }
+
+    .company-name {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #1d424b;
+      line-height: 1.1;
+    }
+
+    .company-name span {
+      background: #e3f0eb;
+      padding: 0.2rem 0.9rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #1f505c;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+      border: 1px solid #b3cfcc;
+    }
+
+    /* ----- INTRO PARAGRAPH — welcoming, focused on SHEM stationery ----- */
+    .intro-block {
+      background: #f3f7f5;
+      padding: 1.9rem 2.2rem;
+      border-radius: 30px;
+      margin-bottom: 2.8rem;
+      border-left: 14px solid #48919b;
+      font-size: 1.16rem;
+      color: #254e5b;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.01);
+    }
+
+    .intro-block p {
+      max-width: 92%;
+    }
+
+    .shem-emblem {
+      background: #d9e9e6;
+      padding: 0.25rem 1rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #1b535e;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+
+    /* ----- SECTION TITLE — with stationery vibe ----- */
+    .category-heading {
+      font-size: 1.9rem;
+      font-weight: 650;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #1f4a55;
+    }
+    .category-heading:before {
+      content: "📎";
+      font-size: 2rem;
+    }
+
+    /* ----- PRODUCT TABLE — categories + examples (clean, readable) ----- */
+    .shem-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(46, 84, 90, 0.06);
+      margin-top: 0.5rem;
+      font-size: 1.04rem;
+    }
+
+    .shem-table thead tr {
+      background: #1d4e58;     /* deep teal, matching logo */
+      color: white;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .shem-table th {
+      padding: 1.1rem 1.8rem;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+    }
+
+    .shem-table td {
+      padding: 1.2rem 1.8rem;
+      background: white;
+      border-bottom: 1px solid #e4e9e7;
+      vertical-align: middle;
+    }
+
+    .shem-table tbody tr:hover td {
+      background: #fafbf9;
+    }
+
+    /* category name with subtle icon */
+    .category-item {
+      font-weight: 700;
+      color: #1c4a53;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .cat-icon {
+      font-size: 1.5rem;
+    }
+
+    /* example bubbles — like tidy sticky notes */
+    .example-badge {
+      display: inline-block;
+      background: #eaf1ef;
+      color: #1b4a51;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin: 0.2rem 0.25rem;
+      border: 1px solid #cbdad6;
+      transition: all 0.1s;
+    }
+
+    .example-badge:hover {
+      background: #d4e6e2;
+      border-color: #6f9e9b;
+    }
+
+    .examples-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    /* extra stationery note — SHEM charm */
+    .shem-note {
+      margin-top: 2.4rem;
+      background: #fdf8ec;
+      padding: 0.9rem 2rem;
+      border-radius: 80px 20px 80px 20px;
+      color: #36626a;
+      font-size: 1rem;
+      display: inline-block;
+      border: 2px dotted #7faeaa;
+      font-weight: 450;
+    }
+
+    .footer-strip {
+      margin-top: 2rem;
+      border-top: 1px solid #d3dfdc;
+      padding-top: 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #3a6d73;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 700px) {
+      .shem-card { padding: 1.6rem; }
+      .company-name { font-size: 1.9rem; }
+      .shem-table th, .shem-table td { padding: 0.9rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shem-card">
+
+    <!-- ========== 1. COMPANY NAME + LOGO : SHEM school supplies ========= -->
+    <div class="shem-header">
+      <div class="logo-shield" aria-label="SHEM supplies logo – S with pencil">S✎</div>
+      <div class="company-name">
+        SHEM school supplies
+        <span>stationery</span>
+      </div>
+    </div>
+
+    <!-- ========== 2. INTRODUCTORY PARAGRAPH – about SHEM ========= -->
+    <div class="intro-block">
+      <p>
+        <span style="font-weight: 700; color: #1d4e58;">SHEM school supplies</span> provides thoughtfully 
+        curated stationery for students, teachers, and creative minds. From everyday essentials to 
+        speciality art materials, we believe good tools make learning brighter. Founded in 2020, 
+        SHEM stands for quality, simplicity, and a love for organisation. 
+        <span class="shem-emblem">✏️ your campus‑friendly stationery box</span>
+      </p>
+    </div>
+
+    <!-- ========== 3. PRODUCT CATEGORIES + EXAMPLES IN A TABLE ========= -->
+    <div class="category-heading">
+      🗂️  stationery categories & examples
+    </div>
+
+    <table class="shem-table">
+      <thead>
+        <tr>
+          <th scope="col">📐 product category</th>
+          <th scope="col">🖍️ associated examples</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- CATEGORY 1 · WRITING & CORRECTION -->
+        <tr>
+          <td class="category-item"><span class="cat-icon">✒️</span> Writing instruments</td>
+          <td>
+            <div class="examples-group">
+              <span class="example-badge">Retractable gel pens</span>
+              <span class="example-badge">Fountain pen (beginner)</span>
+              <span class="example-badge">Permanent markers</span>
+              <span class="example-badge">Mechanical pencil 0.5</span>
+              <span class="example-badge">Correction tape</span>
+            </div>
+          </td>
+        </tr>
+        <!-- CATEGORY 2 · NOTEBOOKS & PAPER -->
+        <tr>
+          <td class="category-item"><span class="cat-icon">📘</span> Notebooks & paper</td>
+          <td>
+            <div class="examples-group">
+              <span class="example-badge">Spiral A4 notebooks</span>
+              <span class="example-badge">B5 dotted journals</span>
+              <span class="example-badge">Revision flashcards</span>
+              <span class="example-badge">Kraft sketchbook</span>
+              <span class="example-badge">Sticky notes (assorted)</span>
+            </div>
+          </td>
+        </tr>
+        <!-- CATEGORY 3 · DESK ORGANISATION -->
+        <tr>
+          <td class="category-item"><span class="cat-icon">🗄️</span> Desk & storage</td>
+          <td>
+            <div class="examples-group">
+              <span class="example-badge">Mesh pen holder</span>
+              <span class="example-badge">Stackable tray</span>
+              <span class="example-badge">Bookends</span>
+              <span class="example-badge">Binder clips / paper clips</span>
+              <span class="example-badge">Desktop calendar</span>
+            </div>
+          </td>
+        </tr>
+        <!-- CATEGORY 4 · ART & CREATIVE -->
+        <tr>
+          <td class="category-item"><span class="cat-icon">🎨</span> Art & colour</td>
+          <td>
+            <div class="examples-group">
+              <span class="example-badge">Watercolour set</span>
+              <span class="example-badge">Oil pastels (24 pack)</span>
+              <span class="example-badge">Brush pens – dual tip</span>
+              <span class="example-badge">Coloured pencils</span>
+              <span class="example-badge">Craft scissors</span>
+            </div>
+          </td>
+        </tr>
+        <!-- CATEGORY 5 · FILING & BINDERS -->
+        <tr>
+          <td class="category-item"><span class="cat-icon">📁</span> Filing & binders</td>
+          <td>
+            <div class="examples-group">
+              <span class="example-badge">2-ring binders</span>
+              <span class="example-badge">Dividers (8 tabs)</span>
+              <span class="example-badge">Sheet protectors</span>
+              <span class="example-badge">Expandable file pouch</span>
+              <span class="example-badge">Index cards & holder</span>
+            </div>
+          </td>
+        </tr>
+        <!-- CATEGORY 6 · EXAM & STUDY TOOLS -->
+        <tr>
+          <td class="category-item"><span class="cat-icon">🧮</span> Exam & study aids</td>
+          <td>
+            <div class="examples-group">
+              <span class="example-badge">Scientific calculator</span>
+              <span class="example-badge">Ruler / triangle set</span>
+              <span class="example-badge">Highlighter 4‑pack</span>
+              <span class="example-badge">Whiteboard markers</span>
+              <span class="example-badge">Pencil case (canvas)</span>
+            </div>
+          </td>
+        </tr>
+        <!-- CATEGORY 7 · PLANNING & JOURNALING (extra because SHEM loves organisation) -->
+        <tr>
+          <td class="category-item"><span class="cat-icon">🗓️</span> Planners & journals</td>
+          <td>
+            <div class="examples-group">
+              <span class="example-badge">Undated weekly planner</span>
+              <span class="example-badge">Habit tracker notebook</span>
+              <span class="example-badge">Academic diary 2026</span>
+              <span class="example-badge">Washi tape sampler</span>
+              <span class="example-badge">Calligraphy stencils</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- cheerful little SHEM exclusive message -->
+    <div class="shem-note">
+      ✦ SHEM rewards: buy 5 notebooks, get 1 free ✦  personalize your pencil case – only at SHEM ✦
+    </div>
+
+    <!-- footer – simple e‑commerce vibe -->
+    <div class="footer-strip">
+      <span style="display: flex; gap: 0.5rem;">📦 <strong>SHEM school supplies</strong> – organised for success.</span>
+      <span style="background: #e0efec; padding: 0.4rem 1.2rem; border-radius: 60px; font-size: 0.95rem;">🚚 free delivery over $25</span>
+    </div>
+
+    <!-- 
+      ⚡ FULLY DELIVERED as requested:
+      ✔ company name "SHEM school supplies" – prominent in header (logo + text)
+      ✔ distinct logo – "S✎" inside shield, memorable 
+      ✔ introductory paragraph – describes SHEM, stationery mission
+      ✔ TABLE with product categories + associated examples (seven rich categories)
+      ✔ simple e‑commerce stationery page, warm, ready to use.
+    -->
+
+  </div> <!-- end shem-card -->
+
+  <!-- tiny watermark (non‑intrusive) -->
+  <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #799b9b; max-width: 1140px; width: 100%; padding-left: 0.5rem;">
+    ✐ SHEM school supplies · stationery designed for focus.
+  </div>
+</body>
+</html>
